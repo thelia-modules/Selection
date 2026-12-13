@@ -17,6 +17,7 @@ use Selection\Model\SelectionQuery;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ServicesConfigurator;
 use Symfony\Component\Finder\Finder;
 use Thelia\Core\Install\Database;
+use Thelia\Core\SharedCache\SharedCacheContributorInterface;
 use Thelia\Model\Resource;
 use Thelia\Model\ResourceQuery;
 use Thelia\Module\BaseModule;
@@ -94,8 +95,15 @@ class Selection extends BaseModule
     public static function configureServices(ServicesConfigurator $servicesConfigurator): void
     {
         $servicesConfigurator->load(self::getModuleCode().'\\', __DIR__)
-            ->exclude([__DIR__.'/I18n/*', __DIR__.'/Tests/*'])
+            ->exclude([__DIR__.'/I18n/*', __DIR__.'/Tests/*', __DIR__.'/SharedCache/*'])
             ->autowire(true)
             ->autoconfigure(true);
+
+        // The shared cache of the pages exists from Thelia 3.3 on: the module works without it.
+        if (interface_exists(SharedCacheContributorInterface::class)) {
+            $servicesConfigurator->load(self::getModuleCode().'\\SharedCache\\', __DIR__.'/SharedCache')
+                ->autowire(true)
+                ->autoconfigure(true);
+        }
     }
 }
