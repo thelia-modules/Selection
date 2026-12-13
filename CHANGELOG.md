@@ -1,5 +1,8 @@
 #Selection module changelog
 
+###3.2.0
+- Shared cache (Thelia 3.3 and later): the front resources are declared to the shared cache of the core, under the key `selections` (with `products` and `contents` for those that list them), and the pages of a selection or a container may be shared; any write to a table of the module purges `selections`
+
 ###3.1.3
 - Back office: the product and content lists of a selection, and the products of a category or the contents of a folder, no longer answer a 500 when the administrator has not visited the shop in the session (edition language instead of the front language)
 - Back office: product search field on the selection edit screen, on the title in the edition language or the reference, leaving out the products already in the selection; products without a title in that language come last. Titles of these lists and of the search are read in the edition language of the back office: an administrator whose language has no product translation sees empty titles

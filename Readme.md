@@ -38,6 +38,15 @@ of the selection you wish to edit.
 
 You may then display your selections on your website through the front API (`/api/front/selections`).
 
+## Shared cache
+
+On Thelia 3.3 and later, a page that reads the selections through `resources()` may still be shared by the cache
+of the core (`shared_cache_mode`), the page of a selection or of a container among them (views `selection` and
+`selection_container`). The front resources of the module carry the key `selections`, and those that list products
+or contents the `products` or `contents` key of the core. Any write to a table of the module (selection, container,
+texts, images, products, contents) purges `selections`. On an older core, nothing is declared and the module works
+as before.
+
 ## Hook
 
 This module has a single hook in the back office, adding the Selection button to the tools menu of the sidebar on
